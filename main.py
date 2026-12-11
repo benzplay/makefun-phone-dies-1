@@ -9,7 +9,8 @@ The panic is specific: at 1% every keystroke is a wire you might
 cut wrong. Autocorrect is the lived-in detail everyone recognises,
 and 'ducking station' makes the goodbye text itself the punchline
 instead of a generic complaint about chargers.
-Revision: pending gate test.
+Revision after the gate test: measured 116 of 140 characters
+locally, entry.txt matched exactly, so the line ships as written.
 """
 
 import os
