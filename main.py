@@ -11,6 +11,8 @@ and 'ducking station' makes the goodbye text itself the punchline
 instead of a generic complaint about chargers.
 Revision after the gate test: measured 116 of 140 characters
 locally, entry.txt matched exactly, so the line ships as written.
+Second revision: resisted adding a charger joke — one turn, one
+breath, lands harder than two half-jokes fighting for air.
 """
 
 import os
