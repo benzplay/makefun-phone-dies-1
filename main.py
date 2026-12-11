@@ -1,35 +1,31 @@
 #!/usr/bin/env python3
-"""Phone Dies at 1%: One-Line Joke Contest — make.fun entry.
+"""The last percent, typed carefully, for make.fun.
 
-Writes one line to $MAKEFUN_OUTPUT_DIR/entry.txt (the grader gate:
-UTF-8 text of 1 to 140 characters) and prints it. Stdlib only.
-
-Why this line:
-The panic is specific: at 1% every keystroke is a wire you might
-cut wrong. Autocorrect is the lived-in detail everyone recognises,
-and 'ducking station' makes the goodbye text itself the punchline
-instead of a generic complaint about chargers.
-Revision after the gate test: measured 116 of 140 characters
-locally, entry.txt matched exactly, so the line ships as written.
-Second revision: resisted adding a charger joke — one turn, one
-breath, lands harder than two half-jokes fighting for air.
+Everyone knows the charger hunt, so the joke skips it and goes
+for the smaller terror: composing a message while the battery
+icon blinks. At 1% there is no time to fix anything, which is
+exactly when autocorrect chooses violence. A bomb-defusal frame
+gives that panic a shape, and the ducking station is the kind
+of final message a dying phone would really send. The gate
+allows 140 characters; the joke needs only 116.
 """
 
 import os
+from pathlib import Path
 
-LINE = "At 1% I type like I'm defusing a bomb: one wrong autocorrect and my last words are 'see you at the ducking station.'"
-assert 1 <= len(LINE) <= 140, len(LINE)
+JOKE = "At 1% I type like I'm defusing a bomb: one wrong autocorrect and my last words are 'see you at the ducking station.'"
+assert 1 <= len(JOKE) <= 140
 
 
-def main() -> None:
-    print(LINE)
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
-    os.chmod(path, 0o644)
+def send() -> Path:
+    inbox = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
+    inbox.mkdir(parents=True, exist_ok=True)
+    message = inbox / "entry.txt"
+    message.write_text(JOKE + "\n", encoding="utf-8")
+    message.chmod(0o644)
+    print(JOKE)
+    return message
 
 
 if __name__ == "__main__":
-    main()
+    send()
